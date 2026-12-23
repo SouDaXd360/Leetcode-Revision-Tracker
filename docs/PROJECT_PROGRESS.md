@@ -1,6 +1,6 @@
 # LeetCode Revision Tracker — Project Progress
 
-**Last updated:** December 22, 2026  
+**Last updated:** December 23, 2026  
 **Target MVP completion:** January 17, 2027  
 **Current phase:** Backend — User Problem Management
 
@@ -28,7 +28,7 @@ A personal LeetCode revision tracker that helps users save coding problems, main
 | ODM | Mongoose |
 | Authentication | JWT, HttpOnly Cookies |
 | Password Security | bcryptjs |
-| API Testing | To be finalised |
+| API Testing | Postman |
 | Version Control | Git and GitHub |
 
 ## 3. Completed Work
@@ -76,8 +76,10 @@ Route file: `Backend/src/routes/userProblem.route.js`
 - [x] UserProblem model created
 - [x] User-problems route file created
 - [x] Route mounted in app.js
-- [x] POST endpoint to save a problem
-- [x] Check whether the problem exists
+
+**POST — Save a problem**
+- [x] POST endpoint implemented
+- [x] Check whether the global problem exists
 - [x] Prevent duplicate saved problems
 - [x] Authentication middleware integrated
 - [x] Validate missing and invalid problem IDs
@@ -88,14 +90,46 @@ Route file: `Backend/src/routes/userProblem.route.js`
 - [x] Test invalid ObjectId (400)
 - [x] Test problem not found (404)
 - [x] Test unauthenticated request (401)
-- [ ] GET endpoint to retrieve the user's saved problems
-- [ ] Update personal notes
-- [ ] Update revision frequency
-- [ ] Delete a saved problem
 
-**Completed milestone:** POST endpoint successfully implemented and tested for saving a problem to the authenticated user's library.
+**GET — Retrieve saved problems**
+- [x] GET endpoint implemented
+- [x] Retrieve only the authenticated user's records
+- [x] Populate the associated Problem documents
+- [x] Test successful retrieval (200)
+- [x] Test empty saved-problems list (200)
+- [x] Test unauthenticated request (401)
+- [x] Verify users cannot see another user's saved problems
 
-**Immediate next task:** Implement the GET endpoint to retrieve all problems saved by the authenticated user.
+**PATCH — Update saved problems**
+- [x] PATCH endpoint implemented
+- [x] Update personal notes
+- [x] Update revision frequency
+- [x] Update next revision date
+- [x] Support null to clear revision frequency
+- [x] Support null to clear next revision date
+- [x] Validate UserProblem ObjectId
+- [x] Validate positive integer revision frequency
+- [x] Validate next revision date
+- [x] Prevent updates to another user's records
+- [x] Handle empty update requests (400)
+- [x] Enable Mongoose update validators
+- [x] Test successful updates (200)
+- [x] Test invalid frequency and date inputs (400)
+- [x] Test omitted fields remain unchanged
+- [x] Test invalid ID, unauthenticated request and ownership protection
+
+**DELETE — Remove a saved problem**
+- [ ] Implement DELETE endpoint
+- [ ] Validate UserProblem ObjectId
+- [ ] Ensure users can delete only their own saved records
+- [ ] Return 404 when the record does not exist
+- [ ] Test successful deletion
+- [ ] Verify the global Problem document remains untouched
+- [ ] Test unauthenticated deletion
+
+**Completed milestone:** POST, GET and PATCH endpoints successfully implemented and tested.
+
+**Immediate next task:** Implement the DELETE endpoint to remove a problem from the authenticated user's personal library without deleting the global Problem record.
 
 ## 5. Upcoming Backend Work
 
@@ -194,6 +228,8 @@ Each feature document should explain:
 
 **Resume from:** `Backend/src/routes/userProblem.route.js`
 
-**Task:** Implement `GET /api/user-problems` to retrieve all problems saved by the authenticated user.
+**Task:** Implement `DELETE /api/user-problems/:id` to remove a saved problem belonging to the authenticated user.
 
-After completing and testing this endpoint, update this file and move to updating personal notes and revision frequency.
+Important: Delete only the corresponding UserProblem document. Never delete the global Problem document.
+
+After completing and testing DELETE, move to revision scheduling and revision management.
